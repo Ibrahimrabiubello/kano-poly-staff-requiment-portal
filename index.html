@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Online Examination System for Staff Recruitment - Kano State Polytechnic School of Technology</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-left"><img src="logo.png" alt="" class="logo"></div>
+    <div class="header-center">
+      <h1>Online Examination System for Staff Recruitment</h1>
+      <p class="subtitle">Kano State Polytechnic School of Technology</p>
+    </div>
+    <div class="header-right"><div id="timer" class="timer">15:00</div></div>
+  </header>
+
+  <main id="app" class="container">
+    <section id="home" class="page active card">
+      <h2>Welcome</h2>
+      <p class="lead">Welcome to Kano State Polytechnic Staff Recruitment Examination — Please complete your test within <strong>15 minutes</strong>.</p>
+      <p class="muted">Use the navigation buttons to register as an applicant or login. Recruitment Officers can log in to add questions.</p>
+      <div class="demo-info card">
+        <p><strong>Demo Recruitment Officer:</strong> <code>admin@kano.edu</code> / <code>admin123</code></p>
+      </div>
+      <div class="actions">
+        <button id="btn-register">Applicant Register</button>
+        <button id="btn-login">Applicant Login</button>
+        <button id="btn-admin-login">Recruitment Officer Login</button>
+      </div>
+    </section>
+
+    <section id="register" class="page card">
+      <h2>Applicant Registration</h2>
+      <form id="register-form" class="form">
+        <label>Full name<input type="text" id="reg-name" required></label>
+        <label>Email<input type="email" id="reg-email" required></label>
+        <label>Password<input type="password" id="reg-pass" required></label>
+        <label>Qualification<input type="text" id="reg-quali"></label>
+        <div class="form-actions"><button type="submit">Register</button> <button type="button" class="btn-back">Cancel</button></div>
+      </form>
+      <div id="register-msg" class="msg"></div>
+    </section>
+
+    <section id="login" class="page card">
+      <h2>Applicant Login</h2>
+      <form id="login-form" class="form">
+        <label>Email<input type="email" id="login-email" required></label>
+        <label>Password<input type="password" id="login-pass" required></label>
+        <div class="form-actions"><button type="submit">Login</button> <button type="button" class="btn-back">Cancel</button></div>
+      </form>
+      <div id="login-msg" class="msg"></div>
+    </section>
+
+    <section id="admin-login" class="page card">
+      <h2>Recruitment Officer Login</h2>
+      <form id="admin-form" class="form">
+        <label>Email<input type="email" id="admin-email" required></label>
+        <label>Password<input type="password" id="admin-pass" required></label>
+        <div class="form-actions"><button type="submit">Login as Recruitment Officer</button> <button type="button" class="btn-back">Cancel</button></div>
+      </form>
+      <div id="admin-msg" class="msg"></div>
+    </section>
+
+    <section id="applicant-dashboard" class="page card">
+      <h2>Applicant Dashboard</h2>
+      <p id="applicant-welcome" class="lead"></p>
+      <div class="dashboard-actions">
+        <button id="start-exam-btn">Start Exam</button>
+        <button id="view-results-btn">View My Results</button>
+        <button id="applicant-logout">Logout</button>
+      </div>
+
+      <div id="exam-area" class="exam card hidden">
+        <h3 id="exam-title">Recruitment Exam</h3>
+        <div id="questions-container" class="questions"></div>
+        <div class="exam-controls">
+          <button id="submit-exam">Submit Exam</button>
+          <button id="cancel-exam">Cancel</button>
+        </div>
+      </div>
+
+      <div id="applicant-results" class="card hidden">
+        <h3>My Results</h3>
+        <div id="results-list"></div>
+      </div>
+    </section>
+
+    <section id="admin-dashboard" class="page card">
+      <h2>Recruitment Officer Dashboard</h2>
+      <p id="admin-welcome" class="lead"></p>
+      <div class="admin-panels">
+        <div class="card small">
+          <h3>Question Bank</h3>
+          <form id="question-form" class="form small">
+            <label>Question<textarea id="q-text" required></textarea></label>
+            <label>Option A<input id="q-a" required></label>
+            <label>Option B<input id="q-b" required></label>
+            <label>Option C<input id="q-c" required></label>
+            <label>Correct answer
+              <select id="q-correct">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+              </select>
+            </label>
+            <div class="form-actions"><button type="submit">Add / Save</button> <button type="button" id="clear-questions">Clear All</button></div>
+          </form>
+        </div>
+
+        <div class="card small">
+          <h3>Manage Questions</h3>
+          <div id="question-list" class="q-list"></div>
+        </div>
+
+        <div class="card small">
+          <h3>All Results</h3>
+          <div id="admin-results"></div>
+        </div>
+      </div>
+      <div class="form-actions"><button id="admin-logout">Logout</button></div>
+    </section>
+
+    <footer class="footer">
+      <p>Kano State Polytechnic School of Technology — Developed by Ibrahim Rabiu Bello</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
